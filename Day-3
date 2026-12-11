@@ -7,9 +7,26 @@ class Solution {
         return(s + s).contains(goal);
     }
 }
-Alt code:
+Alt code 1:
 class Solution {
     public boolean rotateString(String s, String goal) {
         return s.length() == goal.length() && (s + s).contains(goal);
+ }
+}
+Alt code 2:
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        int s1 = s.length();
+        int s2 = goal.length();
+        if(s1 != s2){
+        return false;
+        }
+            for(int i = 0;i < s1; i++){
+                String rotated = s.substring(i)+ s.substring(0,i);
+            if(rotated.equals(goal)){
+            return true;
+        }
+    }
+        return false;
     }
 }

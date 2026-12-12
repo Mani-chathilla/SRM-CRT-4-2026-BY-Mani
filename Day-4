@@ -21,3 +21,138 @@ class Solution {
         return dummy.next;
     }
 }
+Leetcode-21:
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;
+        while(list1 != null && list2 != null)
+        {
+            if(list1.val <= list2.val)
+            {
+                tail.next = list1;
+                list1 = list1.next;
+                }
+                else
+                {
+                    tail.next = list2;
+                    list2 = list2.next;
+                }
+                 tail = tail.next;
+                if(list1 != null)
+                    tail.next = list2;
+            }
+            tail.next = (list1 != null) ? list1 : list2;
+            return dummy.next;
+    }
+}
+alte code:
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode tempList = new ListNode(-1);
+        ListNode curr = tempList;
+        while(list1 != null && list2 != null)
+        {
+            if(list1.val <= list2.val)
+            {
+                curr.next = list1;
+                list1 = list1.next;
+                }
+                else
+                {
+                    curr.next = list2;
+                    list2 = list2.next;
+                }
+                curr = curr.next;
+        }
+                if(list1 != null){
+                    curr.next = list1;
+                    list1 = list1.next;
+            }
+            if(list2 != null){
+                curr.next = list2;
+                list2 = list2.next;
+            }
+            return tempList.next;
+    }
+}
+Leetcode-92:
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+
+        ListNode leftPrev = dummy;
+        ListNode curr = head;
+
+        for (int i = 0; i < left - 1; i++) {
+            leftPrev = leftPrev.next;
+            curr = curr.next;
+        }
+
+        ListNode subListHead = curr;
+        ListNode prev = null;
+
+        for (int i = 0; i < right - left + 1; i++) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        leftPrev.next = prev;
+        subListHead.next = curr;
+
+        return dummy.next;
+    }
+}
+Leetcode-82:
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode prev = dummy;
+        ListNode curr = head;
+        while(curr != null){
+            if(curr.next != null && curr.val == curr.next.val){
+                while(curr.next != null && curr.val == curr.next.val){
+                    curr = curr.next;
+                }
+                prev.next = curr.next;
+            } 
+            else{
+                prev = prev.next;
+            }
+            curr = curr.next;
+        }
+        return dummy.next;
+    }
+}
+Leetcode-20:
+class Solution {
+    public boolean isValid(String s) {
+        Stack<Character> st = new Stack<>();
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if (ch == '(' || ch == '{' || ch == '[') {
+                st.push(ch);
+            } else {
+                if (st.isEmpty()) {
+                    return false;
+                }
+
+                char top = st.pop();
+
+                if (ch == ')' && top != '(' ||
+                    ch == '}' && top != '{' ||
+                    ch == ']' && top != '[') {
+                    return false;
+                }
+            }
+        }
+
+        return st.isEmpty();
+    }
+}

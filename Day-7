@@ -1,0 +1,37 @@
+LeetCode-78:
+class Solution {
+    public List<List<Integer>> subsets(int[] nums) {
+      List<List<Integer>> ans = new ArrayList<>();
+          subsetfunc(nums,0,new ArrayList<>(), ans);
+          return ans;
+          }
+          private void subsetfunc(int[] nums, int start,List<Integer> current, List<List<Integer>> ans){
+            ans.add(new ArrayList<>(current));
+            for(int i = start; i < nums.length; i++){
+                current.add(nums[i]);
+                subsetfunc(nums, i + 1,current, ans);
+                current.remove(current.size() - 1);
+            }
+          }
+}
+Alt Code:
+class Solution {
+
+    public static void subsetfunc(int[] nums, List<List<Integer>> ans, int index, List<Integer> subList){
+        ans.add(new ArrayList<>(subList));
+
+        for(int i = index;i < nums.length; i++){
+
+        subList.add(nums[i]);
+
+        subsetfunc(nums, ans, i + 1, subList);
+
+        subList.remove(subList.size() - 1);
+         }
+    }
+    public List<List<Integer>> subsets(int[] nums) {
+      List<List<Integer>> ans = new ArrayList<>();
+          subsetfunc(nums, ans, 0, new ArrayList<>());
+          return ans;
+          }
+}
